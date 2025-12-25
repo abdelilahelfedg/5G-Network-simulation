@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: debug
+  namespace: 5g
+spec:
+  containers:
+  - name: debug
+    image: busybox
+    command: ["sleep", "3600"]

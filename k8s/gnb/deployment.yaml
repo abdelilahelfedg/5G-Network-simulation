@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: srsran-gnb
+  namespace: 5g
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: srsran-gnb
+  template:
+    metadata:
+      labels:
+        app: srsran-gnb
+    spec:
+      hostNetwork: true
+      containers:
+      - name: gnb
+        image: srsran/gnb:latest
+        imagePullPolicy: Never
+        securityContext:
+          privileged: true
+        command:
+        - gnb
+        - -c
+        - /configs/gnb_config.yml
+        - -c
+        - /configs/gnb_compose_config.yml
+        volumeMounts:
+        - name: config
+          mountPath: /configs
+      volumes:
+      - name: config
+        configMap:
+          name: srsran-config

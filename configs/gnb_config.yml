@@ -1,0 +1,32 @@
+cu_cp:
+  amf:
+    addr: 10.53.1.2
+    bind_addr: 10.53.1.3
+    supported_tracking_areas:
+      - tac: 7
+        plmn_list:
+          - plmn: "00101"
+            tai_slice_support_list:
+              - sst: 1
+
+
+ru_sim:
+  enable: true
+
+cell_cfg:
+  dl_arfcn: 367000
+  band: 3
+  channel_bandwidth_MHz: 20
+  common_scs: 15
+  plmn: "00101"
+  tac: 7
+  pci: 1
+
+metrics:
+  autostart_stdout_metrics: true
+  enable_json: true
+
+remote_control:
+  bind_addr: 0.0.0.0
+  enabled: true
+

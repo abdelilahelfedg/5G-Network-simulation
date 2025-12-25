@@ -1,0 +1,25 @@
+sim_args:
+  radio_type: zmq
+  ue_id: 0
+
+usim:
+  algo: milenage
+  amf: 0x80
+  imei: 353350040111100
+  imsi: 001010000000001
+  key: 00112233445566778899aabbccddeeff
+  opc: 63bfa50ee6523365ff14c1f45f88737d
+
+nas:
+  apn: internet
+
+rrc:
+  ue_ca_band_class: a
+
+gw:
+  netns: ue1
+  ip_devname: tun_srsue
+
+log:
+  all_level: warning
+  file_max_size: 0

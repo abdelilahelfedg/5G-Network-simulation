@@ -1,0 +1,39 @@
+# UERANSIM gNB Configuration (if using UERANSIM as gNB alternative)
+
+mcc: '001'
+mnc: '01'
+nci: '000000010'
+idLength: 32
+linkIp: '10.53.1.3'
+ngapIp: '10.53.1.3'
+gtpIp: '10.53.1.3'
+
+slices:
+  - sst: 1
+
+amfConfigs:
+  - address: '10.53.1.2'
+    port: 38412
+
+ignoreServedNssaiInformationElementCheck: false
+
+searchList:
+  - '10.53.1.2'
+
+security:
+  integrityOrder:
+    - NIA2
+    - NIA0
+  cipheringOrder:
+    - NEA0
+    - NEA2
+
+ueTmsi: '000000010'
+
+slice1:
+  sst: 1
+  sd: '000001'
+
+sliceSupport:
+  - sst: 1
+    sd: '000001'

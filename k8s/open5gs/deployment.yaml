@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: open5gs
+  namespace: 5g
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: open5gs
+  template:
+    metadata:
+      labels:
+        app: open5gs
+    spec:
+      containers:
+      - name: 5gs-core
+        image: docker-5gc:latest 
+        imagePullPolicy: Never
+        securityContext:
+          privileged: true
+        command: ["5gc", "-c", "/etc/open5gs/open5gs-5gc.yml"]
+        ports:
+        - containerPort: 38412
+          protocol: SCTP
+        - containerPort: 2152
+          protocol: UDP
+        volumeMounts:
+        - name: config
+          mountPath: /etc/open5gs
+      volumes:
+      - name: config
+        configMap:
+          name: open5gs-config
